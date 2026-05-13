@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guestbook</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main>
+    <h1>Guestbook</h1>
+    <p class="lede">Say hi. Leave a note. It stays here for everyone to see.</p>
+
+    <form action="/messages" method="post" class="card">
+      <label>
+        Your name
+        <input type="text" name="name" maxlength="50" required autocomplete="name" />
+      </label>
+      <label>
+        Message
+        <textarea name="message" maxlength="500" rows="3" required></textarea>
+      </label>
+      <button type="submit">Sign the guestbook</button>
+    </form>
+
+    <section class="messages">
+      {% if messages %}
+        {% for m in messages %}
+          <article class="msg">
+            <header>
+              <strong>{{ m.name }}</strong>
+              <time>{{ m.created_at }} UTC</time>
+            </header>
+            <p>{{ m.message }}</p>
+          </article>
+        {% endfor %}
+      {% else %}
+        <p class="empty">No messages yet. Be the first.</p>
+      {% endif %}
+    </section>
+  </main>
+</body>
+</html>
